@@ -364,7 +364,7 @@
         const products = [
             { id: 1, name: "Edible Salt", desc: "Pink, White & Black Himalayan salt", image: "edible.jpg", link: "edible.html" },
             { id: 2, name: "Salt Lamps", desc: "Hand-carved natural crystals", image: "lamps.jpg", link: "product-lamps.html" },
-            { id: 3, name: "Cooking Slabs", desc: "Heat-retaining blocks for gourmet cooking", image: "Slabs.jpg", link: "product-slabs.html" },
+            { id: 3, name: "Cooking Slabs", desc: "Heat-retaining blocks for gourmet cooking", image: "slabs.jpg", link: "product-slabs.html" },
             { id: 4, name: "Bath Salt", desc: "Detoxifying bath salts & massage stones", image: "bath-salt.jpg", link: "product-spa.html" },
             { id: 5, name: "Pink Salt Short Glass", desc: "Unique serving glasses made from salt", image: "pink-salt-glass.jpg", link: "product-construction.html" },
             { id: 6, name: "Animal Licking Salt", desc: "Himalayan salt licks for livestock", image: "animal.jpg", link: "product-animal.html" },
@@ -412,7 +412,7 @@
         // ----- REST OF THE LOGIC -----
         function addToCart(redirectToCheckout = false) { 
             const qty = parseInt(document.getElementById('mainQty').value); 
-            const product = { name: "Cooking Slabs", price: 50.23, image: "Slabs.jpg" }; 
+            const product = { name: "Cooking Slabs", price: 50.23, image: "slabs.jpg" }; 
             let cart = JSON.parse(localStorage.getItem('himalora_cart')) || []; 
             const existingItem = cart.find(item => item.name === product.name); 
             if (existingItem) { existingItem.qty += qty; } else { cart.push({ ...product, qty: qty }); } 
@@ -430,7 +430,7 @@
             const qty = parseInt(document.getElementById('mainQty').value);
             const productName = "Cooking Slabs"; 
             const productPrice = 50.23; 
-            const productImage = "Slabs.jpg"; 
+            const productImage = "slabs.jpg"; 
             window.location.href = `checkout.html?buynow=true&name=${encodeURIComponent(productName)}&price=${productPrice}&image=${encodeURIComponent(productImage)}&qty=${qty}`;
         }
 
