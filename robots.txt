@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://himaloranatural.github.io/himalora-natural/sitemap.xml
