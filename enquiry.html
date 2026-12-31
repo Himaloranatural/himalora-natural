@@ -288,6 +288,17 @@
             min-height: 130px;
         }
 
+        /* Multiple product selection */
+        .selection-hint { font-size: 10px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--gray); }
+        .product-checkbox-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .product-option { display: flex !important; align-items: center; gap: 10px; padding: 13px 14px; margin: 0 !important; border: 1px solid #e0e0e0; border-radius: 6px; background: var(--beige-box); color: var(--brown-light) !important; font-size: 12px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+        .product-option:hover { border-color: var(--gold); background: #fff; }
+        .product-option input { width: 17px !important; height: 17px; margin: 0; padding: 0 !important; flex: 0 0 auto; accent-color: var(--brown); cursor: pointer; }
+        .product-option:has(input:checked) { border-color: var(--gold); background: var(--soft-pink); }
+        .selection-error { color: #a12b2b; font-size: 12px; margin-top: 8px; }
+        @media (max-width: 480px) { .product-checkbox-grid { grid-template-columns: 1fr; } }
+
+
         .submit-btn {
             width: 100%;
             background-color: var(--brown);
@@ -449,20 +460,20 @@
                         <label>Company Name</label>
                         <input type="text" id="enqCompany" placeholder="Your Company LLC">
                     </div>
-                    <div class="form-group">
-                        <label>Product of Interest *</label>
-                        <select id="enqProduct" required>
-                            <option value="" disabled selected>Select a product...</option>
-                            <option value="Edible Salt">Edible Salt</option>
-                            <option value="Salt Lamps">Salt Lamps</option>
-                            <option value="Cooking Slabs">Cooking Slabs</option>
-                            <option value="Bath Salt">Bath Salt</option>
-                            <option value="Short Glass">Short Glass</option>
-                            <option value="Animal Licking Salt">Animal Licking Salt</option>
-                            <option value="Massage Stone">Massage Stone</option>
-                            <option value="Tea Light Holder">Tea Light Holder</option>
-                            <option value="Other">Other / Custom Requirement</option>
-                        </select>
+                    <div class="form-group product-selection">
+                        <label>Products of Interest * <span class="selection-hint">(Select one or more)</span></label>
+                        <div class="product-checkbox-grid" id="enqProducts">
+                            <label class="product-option"><input type="checkbox" name="enqProduct" value="Edible Salt"> <span>Edible Salt</span></label>
+                            <label class="product-option"><input type="checkbox" name="enqProduct" value="Salt Lamps"> <span>Salt Lamps</span></label>
+                            <label class="product-option"><input type="checkbox" name="enqProduct" value="Cooking Slabs"> <span>Cooking Slabs</span></label>
+                            <label class="product-option"><input type="checkbox" name="enqProduct" value="Bath Salt"> <span>Bath Salt</span></label>
+                            <label class="product-option"><input type="checkbox" name="enqProduct" value="Short Glass"> <span>Short Glass</span></label>
+                            <label class="product-option"><input type="checkbox" name="enqProduct" value="Animal Licking Salt"> <span>Animal Licking Salt</span></label>
+                            <label class="product-option"><input type="checkbox" name="enqProduct" value="Massage Stone"> <span>Massage Stone</span></label>
+                            <label class="product-option"><input type="checkbox" name="enqProduct" value="Tea Light Holder"> <span>Tea Light Holder</span></label>
+                            <label class="product-option"><input type="checkbox" name="enqProduct" value="Other / Custom Requirement"> <span>Other / Custom Requirement</span></label>
+                        </div>
+                        <p class="selection-error" id="productSelectionError" role="alert" aria-live="polite"></p>
                     </div>
                 </div>
 
@@ -547,27 +558,43 @@
             const name = document.getElementById('enqName').value;
             const email = document.getElementById('enqEmail').value;
             const company = document.getElementById('enqCompany').value || 'N/A';
-            const product = document.getElementById('enqProduct').value;
+            const selectedProducts = Array.from(document.querySelectorAll('input[name="enqProduct"]:checked')).map(input => input.value);
+            const productError = document.getElementById('productSelectionError');
+            if (selectedProducts.length === 0) {
+                productError.textContent = 'Please select at least one product.';
+                document.getElementById('enqProducts').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            productError.textContent = '';
             const qty = document.getElementById('enqQty').value;
             const message = document.getElementById('enqMessage').value;
             
             // Your WhatsApp Number
             const myWhatsAppNumber = "923301270536"; 
             
-            // Format the message
-            let text = `*New Bulk Enquiry*%0A%0A`;
-            text += `*Name:* ${name}%0A`;
-            text += `*Email:* ${email}%0A`;
-            text += `*Company:* ${company}%0A`;
-            text += `*Product:* ${product}%0A`;
-            text += `*Quantity:* ${qty}%0A%0A`;
-            text += `*Message / Requirements:*%0A${message}`;
+            // Format the message with every selected product
+            const text = `*New Bulk Enquiry*\n\n` +
+                `*Name:* ${name}\n` +
+                `*Email:* ${email}\n` +
+                `*Company:* ${company}\n` +
+                `*Products:* ${selectedProducts.join(', ')}\n` +
+                `*Quantity:* ${qty}\n\n` +
+                `*Message / Requirements:*\n${message}`;
             
             // Open WhatsApp
-            window.open(`https://wa.me/${myWhatsAppNumber}?text=${text}`, '_blank');
+            window.open(`https://wa.me/${myWhatsAppNumber}?text=${encodeURIComponent(text)}`, '_blank');
             
             // Reset the form
             this.reset();
+        });
+
+        // Clear the product-selection error when a product is selected
+        document.querySelectorAll('input[name="enqProduct"]').forEach(function(input) {
+            input.addEventListener('change', function() {
+                if (document.querySelector('input[name="enqProduct"]:checked')) {
+                    document.getElementById('productSelectionError').textContent = '';
+                }
+            });
         });
 
         // Initialize Cart Count
