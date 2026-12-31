@@ -224,7 +224,15 @@
             .philosophy-dark-block h2 { font-size: 2.2rem; }
             .lifestyle-section { flex-direction: column; }
         }
-    </style>
+    
+        /* Shared Himalora Natural brand logo */
+        .logo { display: flex; align-items: center; justify-content: center; }
+        .logo img { display: block; width: clamp(150px, 20vw, 260px); height: auto; max-height: 76px; object-fit: contain; background: #fff; }
+        @media (max-width: 600px) {
+          .logo img { width: clamp(125px, 34vw, 190px); max-height: 58px; }
+        }
+        
+</style>
 
     <meta name="description" content="Himalora Natural supplies Himalayan pink salt products from Pakistan, including edible salt, salt lamps, bath salts and cooking slabs. Explore products and contact us for enquiries.">
     <meta name="robots" content="index, follow">
@@ -260,10 +268,8 @@
             <a href="enquiry.html">ENQUIRY</a>
         </nav>
         
-        <div class="logo-container">
-            <div class="logo">HIMALORA</div>
-            <div class="logo-natural">
-                <div class="line"></div>
+        <div class="logo-container"><img src="himalora-natural-bronze-logo.webp" alt="Himalora Natural — Himalayan pink salt products" width="260" height="87" loading="eager"></div>
+            <div class="logo-natural"><img src="himalora-natural-bronze-logo.webp" alt="Himalora Natural — Himalayan pink salt products" width="260" height="87" loading="eager"></div>
                 <span>NATURAL</span>
                 <div class="line"></div>
             </div>
@@ -411,7 +417,7 @@
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
-                <div class="footer-logo">HIMALORA</div>
+                <div class="footer-logo"><img src="himalora-natural-bronze-logo.webp" alt="Himalora Natural — Himalayan pink salt products" width="260" height="87" loading="eager"></div>
                 <div class="footer-subtitle">NATURAL</div>
                 <p class="footer-tagline">Be Pure. Be Natural. Be You.</p>
             </div>

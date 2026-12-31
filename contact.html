@@ -285,7 +285,15 @@
             .close-search, .close-wishlist { top: 20px; right: 20px; font-size: 1.8rem; }
             #searchInput { font-size: 1.2rem; }
         }
-    </style>
+    
+        /* Shared Himalora Natural brand logo */
+        .logo { display: flex; align-items: center; justify-content: center; }
+        .logo img { display: block; width: clamp(150px, 20vw, 260px); height: auto; max-height: 76px; object-fit: contain; background: #fff; }
+        @media (max-width: 600px) {
+          .logo img { width: clamp(125px, 34vw, 190px); max-height: 58px; }
+        }
+        
+</style>
 
     <meta name="description" content="Contact Himalora Natural in Pakistan for information about Himalayan pink salt products, orders and international supply enquiries.">
     <meta name="robots" content="index, follow">
@@ -314,12 +322,7 @@
             <a href="enquiry.html">ENQUIRY</a>
         </nav>
         
-        <div class="logo-container">
-            <a href="index.html">
-                <div class="logo">
-                    HIMALORA
-                    <span>NATURAL</span>
-                </div>
+        <div class="logo-container"><img src="himalora-natural-bronze-logo.webp" alt="Himalora Natural — Himalayan pink salt products" width="260" height="87" loading="eager"></div>
             </a>
         </div>
 
@@ -402,7 +405,7 @@
         <div class="footer-grid">
             <!-- Column 1 -->
             <div class="footer-col">
-                <div class="footer-logo">HIMALORA</div>
+                <div class="footer-logo"><img src="himalora-natural-bronze-logo.webp" alt="Himalora Natural — Himalayan pink salt products" width="260" height="87" loading="eager"></div>
                 <div class="footer-subtitle">NATURAL</div>
                 <p class="footer-tagline">Be Pure. Be Natural. Be You.</p>
             </div>
